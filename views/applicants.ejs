@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applicants</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div class="page-header">
+    <h2>Applicants</h2>
+    <div class="header-actions">
+      <a href="/form">Create New Application</a>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Designation</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="applicant-list-body"></tbody>
+  </table>
+
+  <script>
+    async function loadApplicants() {
+      const response = await fetch('/api/applicants');
+      const data = await response.json();
+      const body = document.getElementById('applicant-list-body');
+      body.innerHTML = '';
+
+      if (!Array.isArray(data) || !data.length) {
+        body.innerHTML = '<tr><td colspan="6">No applicants found</td></tr>';
+        return;
+      }
+
+      for (const item of data) {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.applicant_id}</td>
+          <td>${item.first_name} ${item.last_name}</td>
+          <td>${item.email}</td>
+          <td>${item.designation}</td>
+          <td>${item.phone_number}</td>
+          <td>
+            <a href="/applicants/${item.applicant_id}/edit">Edit</a>
+            <button type="button" onclick="deleteApplicant(${item.applicant_id})">Delete</button>
+          </td>
+        `;
+        body.appendChild(row);
+      }
+    }
+
+    async function deleteApplicant(applicantId) {
+      const confirmed = confirm('Are you sure you want to delete this applicant?');
+      if (!confirmed) return;
+
+      const response = await fetch(`/api/applicants/${applicantId}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        await loadApplicants();
+      } else {
+        alert('Unable to delete applicant');
+      }
+    }
+
+    loadApplicants();
+  </script>
+</body>
+
+</html>

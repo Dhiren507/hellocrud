@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Applicant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body data-applicant-id="<%= applicantId %>">
+  <div class="page-header">
+    <h2>Edit Applicant #<%= applicantId %></h2>
+    <div class="header-actions">
+      <a href="/applicants">Back to List</a>
+    </div>
+  </div>
+
+  <div class="tabs" id="edit-tabs">
+    <button type="button" class="tab-btn active" data-tab="basic">Basic</button>
+    <button type="button" class="tab-btn" data-tab="address">Address</button>
+    <button type="button" class="tab-btn" data-tab="education">Education</button>
+    <button type="button" class="tab-btn" data-tab="work">Work</button>
+    <button type="button" class="tab-btn" data-tab="languages">Languages</button>
+    <button type="button" class="tab-btn" data-tab="technologies">Technologies</button>
+    <button type="button" class="tab-btn" data-tab="preferences">Preferences</button>
+  </div>
+
+  <section class="tab-panel active" data-panel="basic">
+    <h3>Basic</h3>
+    <div class="form-row">
+      <div class="input-group"><label>First Name</label><input id="basic_first_name" type="text" /></div>
+      <div class="input-group"><label>Last Name</label><input id="basic_last_name" type="text" /></div>
+    </div>
+    <div class="form-row">
+      <div class="input-group"><label>Designation</label><input id="basic_designation" type="text" /></div>
+      <div class="input-group"><label>Email</label><input id="basic_email" type="email" /></div>
+      <div class="input-group"><label>Phone</label><input id="basic_phone" type="text" /></div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label>Gender</label>
+        <select id="basic_gender">
+          <option value="">Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Relationship Status</label>
+        <select id="basic_relationship_status">
+          <option value="">Select Status</option>
+          <option value="single">Single</option>
+          <option value="married">Married</option>
+          <option value="divorced">Divorced</option>
+          <option value="widowed">Widowed</option>
+          <option value="commited">Commited</option>
+        </select>
+      </div>
+      <div class="input-group"><label>Date Of Birth</label><input id="basic_dob" type="date" /></div>
+    </div>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('basic')">Save</button>
+      <button type="button" onclick="saveAndNext('basic')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="address">
+    <h3>Address</h3>
+    <div class="form-row">
+      <div class="input-group"><label>Address 1</label><input id="address_1" type="text" /></div>
+      <div class="input-group"><label>Address 2</label><input id="address_2" type="text" /></div>
+    </div>
+    <div class="form-row">
+      <div class="input-group"><label>City</label><input id="address_city" type="text" /></div>
+      <div class="input-group"><label>State</label><input id="address_state" type="text" /></div>
+      <div class="input-group"><label>Zip Code</label><input id="address_zip_code" type="text" /></div>
+    </div>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('address')">Save</button>
+      <button type="button" onclick="saveAndNext('address')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="education">
+    <h3>Education</h3>
+    <table>
+      <thead>
+        <tr><th>Course</th><th>Passing Year</th><th>Board/University</th><th>Result %</th><th>Action</th></tr>
+      </thead>
+      <tbody id="education_rows"></tbody>
+    </table>
+    <button type="button" onclick="addEducationRow()">Add Education Row</button>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('education')">Save</button>
+      <button type="button" onclick="saveAndNext('education')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="work">
+    <h3>Work</h3>
+    <table>
+      <thead>
+        <tr><th>Company</th><th>Designation</th><th>From Date</th><th>To Date</th><th>Package</th><th>Reason</th><th>Action</th></tr>
+      </thead>
+      <tbody id="work_rows"></tbody>
+    </table>
+    <button type="button" onclick="addWorkRow()">Add Work Row</button>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('work')">Save</button>
+      <button type="button" onclick="saveAndNext('work')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="languages">
+    <h3>Languages</h3>
+    <table>
+      <thead>
+        <tr><th>Language</th><th>Read</th><th>Write</th><th>Speak</th><th>Action</th></tr>
+      </thead>
+      <tbody id="language_rows"></tbody>
+    </table>
+    <button type="button" onclick="addLanguageRow()">Add Language Row</button>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('languages')">Save</button>
+      <button type="button" onclick="saveAndNext('languages')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="technologies">
+    <h3>Technologies</h3>
+    <table>
+      <thead>
+        <tr><th>Technology</th><th>Level</th><th>Action</th></tr>
+      </thead>
+      <tbody id="technology_rows"></tbody>
+    </table>
+    <button type="button" onclick="addTechnologyRow()">Add Technology Row</button>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('technologies')">Save</button>
+      <button type="button" onclick="saveAndNext('technologies')">Save and Next</button>
+    </div>
+  </section>
+
+  <section class="tab-panel" data-panel="preferences">
+    <h3>Preferences</h3>
+    <div class="form-row">
+      <div class="input-group"><label>Location 1</label><input id="pref_location_1" type="text" /></div>
+      <div class="input-group"><label>Location 2</label><input id="pref_location_2" type="text" /></div>
+      <div class="input-group"><label>Location 3</label><input id="pref_location_3" type="text" /></div>
+    </div>
+    <div class="form-row">
+      <div class="input-group"><label>Notice Days</label><input id="pref_notice_period_days" type="number" /></div>
+      <div class="input-group"><label>Expected CTC</label><input id="pref_expected_ctc" type="number" /></div>
+      <div class="input-group"><label>Current CTC</label><input id="pref_current_ctc" type="number" /></div>
+      <div class="input-group"><label>Department</label><input id="pref_department" type="text" /></div>
+    </div>
+    <div class="section-actions">
+      <button type="button" onclick="saveCurrentSection('preferences')">Save</button>
+      <button type="button" onclick="saveAndNext('preferences')">Save and Next</button>
+    </div>
+  </section>
+
+  <div id="status-box"></div>
+
+  <script src="/edit.js"></script>
+</body>
+
+</html>
